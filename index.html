@@ -10,8 +10,8 @@
 <body>
 <div id="root"></div>
 <script>
-  // Standalone host shim: this site was built for the Instinct Files viewer.
-  // These are the same hooks the viewer provided, minus any account or lease.
+  // Host hooks for the app bundle: initial route, route changes, asset paths,
+  // and a no-op data request. No account, network or backend is involved.
   (function () {
     var route = decodeURIComponent((location.hash || '').slice(1) || '/');
     window.instinctFile = {

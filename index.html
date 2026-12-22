@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>منصة جنة وندى ونور</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // Standalone host shim: this site was built for the Instinct Files viewer.
+  // These are the same hooks the viewer provided, minus any account or lease.
+  (function () {
+    var route = decodeURIComponent((location.hash || '').slice(1) || '/');
+    window.instinctFile = {
+      initialRoute: route,
+      route: function (path) {
+        if (typeof path !== 'string' || path.charAt(0) !== '/' || path.slice(0, 2) === '//') return;
+        if (('#' + path) !== location.hash) history.replaceState(null, '', '#' + path);
+      },
+      asset: function (value) { return new URL(value, location.href).href; },
+      request: function () { return Promise.resolve({ status: 'unavailable' }); }
+    };
+    window.addEventListener('hashchange', function () {
+      window.dispatchEvent(new CustomEvent('instinct-route', { detail: decodeURIComponent(location.hash.slice(1) || '/') }));
+    });
+  })();
+</script>
+<script src="main.js"></script>
+</body>
+</html>
